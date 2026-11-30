@@ -37,6 +37,23 @@ const AUCTION = {
     maxRaise: 100,
 };
 
+// Fixed-price "Buy Now" items shown above the auction grid. No bidding: the
+// button goes straight to PayPal. They disappear when the auction closes.
+const BUY_NOW = [
+    {
+        name: '2027 Go Local Card',
+        price: 25,
+        image: 'img/go-local.png',
+        description: 'Get discounts and special offers at over 730 local Asheville businesses. Buy your 2027 card here and 100% of your purchase goes to Lucy S. Herring Elementary. Your physical card(s) will be mailed to the address on your PayPal payment by Saturday, Dec 19, whether or not you bid in the auction.',
+        link: 'https://golocalasheville.com/directory',
+        linkText: 'See the business directory',
+        paypalUrl: 'https://www.paypal.com/donate/?hosted_button_id=RGF4X3CA8PGME',
+        // Shown under the button while PayPal asks buyers to type the amount.
+        // Clear it once the link has the price preset.
+        paypalNote: 'Enter $25 per card as the amount (2 cards = $50).',
+    },
+];
+
 // Items. `name` is what bids are stored under, so don't rename an item once
 // bidding has started. `quantity` (optional) = how many winners the item has.
 // `image` comes from tools/optimize-images.sh.
@@ -250,13 +267,47 @@ const ITEMS = [
         description: 'A handmade bracelet set by teen artist Mo Talbert. Donated by Fiddle and Thread.',
     },
     {
-        name: 'Original Painting on Canvas by Mo Talbert',
+        name: 'Mo Talbert Painting 1: Moon Through the Pines',
         category: 'Art & Handmade',
-        startingBid: 12,
-        quantity: 5,
-        image: 'img/fiddle-thread.jpg',
-        description: 'A one-of-a-kind painting on canvas by teen artist Mo Talbert. Donated by Fiddle and Thread.',
+        startingBid: 5,
+        image: 'img/mo-painting-1.jpg',
+        description: 'Looking up through dark pines at a glowing moon in a blue and teal sky, with birds and stars. An original by teen artist Mo Talbert. Donated by Fiddle and Thread.',
+    },
+    {
+        name: 'Mo Talbert Painting 2: Purple Mushroom',
+        category: 'Art & Handmade',
+        startingBid: 5,
+        image: 'img/mo-painting-2.jpg',
+        description: 'A tall purple mushroom and two little ones on a mossy mound under a soft blue sky. An original by teen artist Mo Talbert. Donated by Fiddle and Thread.',
+    },
+    {
+        name: 'Mo Talbert Painting 3: Set of Three Mushroom Paintings',
+        category: 'Art & Handmade',
+        startingBid: 5,
+        image: 'img/mo-painting-3.jpg',
+        description: 'Three mushroom paintings sold together: pale blue mushrooms on a larger canvas, red-capped mushrooms on a small canvas, and mauve mushrooms on a round canvas. An original by teen artist Mo Talbert. Donated by Fiddle and Thread.',
+    },
+    {
+        name: 'Mo Talbert Painting 4: Cattails at Night',
+        category: 'Art & Handmade',
+        startingBid: 5,
+        image: 'img/mo-painting-4.jpg',
+        description: 'Tall grass and cattails under a deep blue night sky, with a low yellow moon and a flock of birds. An original by teen artist Mo Talbert. Donated by Fiddle and Thread.',
+    },
+    {
+        name: 'East Fork Pottery: Mixing Bowl + Two Mugs',
+        category: 'Gifts & Gear',
+        startingBid: 50,
+        image: 'img/placeholder.svg',
+        description: 'A three-piece East Fork set: a Fiddlehead mixing bowl ($180 value) and two Sunday Morning mugs in Thistle and Lagoon ($64 value each). All three glazes are retired and no longer made. Donated by East Fork Pottery (eastfork.com).',
+    },
+    {
+        name: 'Big Agnes 6-Person Tent',
+        category: 'Kids & Family',
+        startingBid: 5,
+        image: 'img/big-agnes-tent.jpg',
+        description: 'A high-quality Big Agnes 6-person tent of unknown age that turned up in the FTO storage shed. It looks intact and has all its parts except the bag. It may not hold up in wind or rain, but it would make a great backyard play tent for kids! Donated by the LSH Family-Teacher Organization.',
     },
 ];
 
-if (typeof module !== "undefined") module.exports = { AUCTION, ITEMS };
+if (typeof module !== "undefined") module.exports = { AUCTION, ITEMS, BUY_NOW };

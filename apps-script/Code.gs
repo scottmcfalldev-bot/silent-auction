@@ -74,7 +74,12 @@ const ITEMS = {
   "Desert Lounge Lizard: Original Watercolor & Ink": { startingBid: 20, quantity: 1 },
   "Stained Glass Mosaic Snake Plant": { startingBid: 10, quantity: 1 },
   "Handmade Bracelet Set by Mo Talbert": { startingBid: 10, quantity: 4 },
-  "Original Painting on Canvas by Mo Talbert": { startingBid: 12, quantity: 5 },
+  "Mo Talbert Painting 1: Moon Through the Pines": { startingBid: 5, quantity: 1 },
+  "Mo Talbert Painting 2: Purple Mushroom": { startingBid: 5, quantity: 1 },
+  "Mo Talbert Painting 3: Set of Three Mushroom Paintings": { startingBid: 5, quantity: 1 },
+  "Mo Talbert Painting 4: Cattails at Night": { startingBid: 5, quantity: 1 },
+  "East Fork Pottery: Mixing Bowl + Two Mugs": { startingBid: 50, quantity: 1 },
+  "Big Agnes 6-Person Tent": { startingBid: 5, quantity: 1 },
 };
 // ITEMS:END
 

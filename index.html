@@ -384,6 +384,37 @@
 
         .link-btn { background: none; border: 0; color: var(--green-dark); font-weight: 600; text-decoration: underline; font-size: 0.9rem; padding: 4px; }
 
+        /* ---------- Buy Now ---------- */
+        .buy-now { margin: 4px 0 24px; }
+        .buy-now h2 { font-size: 1.05rem; margin: 0 0 10px; }
+        .buy-card {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 18px;
+            align-items: center;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-left: 5px solid var(--amber);
+            border-radius: var(--radius);
+            padding: 16px;
+        }
+        .buy-card img { width: 100%; height: auto; display: block; background: #fff; border-radius: 8px; }
+        .buy-card h3 { font-size: 1.15rem; margin: 0 0 4px; }
+        .buy-price { font-size: 1.35rem; font-weight: 700; color: var(--green-dark); margin-bottom: 6px; }
+        .buy-card p { margin: 0 0 10px; font-size: 0.92rem; line-height: 1.45; }
+        .buy-btn {
+            display: inline-block;
+            padding: 11px 20px;
+            border-radius: 999px;
+            background: var(--green);
+            color: #fff;
+            font-weight: 700;
+            text-decoration: none;
+        }
+        .buy-btn:hover { background: var(--green-dark); }
+        .buy-note { display: block; margin-top: 8px; font-size: 0.82rem; color: var(--slate); }
+        @media (max-width: 560px) { .buy-card { grid-template-columns: 1fr; } .buy-card img { max-width: 220px; } }
+
         /* Honeypot for bots */
         .hp { position: absolute; left: -9999px; top: -9999px; }
 
@@ -478,6 +509,8 @@
 
             <div class="demo-banner" id="demoBanner" hidden><strong>Preview.</strong> Bidding isn't open yet. Feel free to try placing a bid to see how it works &mdash; nothing is saved or sent.</div>
         </section>
+
+        <section class="buy-now" id="buyNow" aria-label="Buy now" hidden></section>
 
         <section class="filters" aria-label="Find items">
             <input class="search" id="search" type="search" placeholder="Search items" aria-label="Search items" autocomplete="off">
@@ -723,6 +756,7 @@
                 if (wasOpen) {
                     wasOpen = false;
                     renderSheet();
+                    renderBuyNow();
                 }
                 return;
             }
@@ -773,6 +807,26 @@
             });
             $('emptyState').hidden = shown > 0;
             $('resultCount').textContent = shown === ITEMS.length ? `${ITEMS.length} items` : `${shown} of ${ITEMS.length} items`;
+        }
+
+        // ---------- Buy Now ----------
+
+        function renderBuyNow() {
+            const list = typeof BUY_NOW === 'undefined' ? [] : BUY_NOW;
+            const el = $('buyNow');
+            el.hidden = !list.length || !isOpen();
+            if (el.hidden) return;
+            el.innerHTML = '<h2>Buy now, no bidding</h2>' + list.map(item => `
+                <div class="buy-card">
+                    <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}">
+                    <div>
+                        <h3>${escapeHtml(item.name)}</h3>
+                        <div class="buy-price">$${item.price} each</div>
+                        <p>${escapeHtml(item.description)}${item.link ? ` <a href="${escapeHtml(item.link)}" target="_blank" rel="noopener">${escapeHtml(item.linkText || 'Learn more')}</a>` : ''}</p>
+                        <a class="buy-btn" href="${escapeHtml(item.paypalUrl)}" target="_blank" rel="noopener">Buy with PayPal</a>
+                        ${item.paypalNote ? `<span class="buy-note">${escapeHtml(item.paypalNote)}</span>` : ''}
+                    </div>
+                </div>`).join('');
         }
 
         // ---------- Cards ----------
@@ -1251,6 +1305,7 @@
 
         renderChrome();
         renderChips();
+        renderBuyNow();
         renderGrid();
         applyFilters();
         renderCountdown();
