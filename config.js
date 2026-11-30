@@ -300,7 +300,7 @@ const ITEMS = [
         name: 'East Fork Pottery: Mixing Bowl + Two Mugs',
         category: 'Gifts & Gear',
         startingBid: 50,
-        image: 'img/placeholder.svg',
+        image: 'img/east-fork-pottery.jpg',
         description: 'A three-piece East Fork set: a Fiddlehead mixing bowl ($180 value) and two Sunday Morning mugs in Thistle and Lagoon ($64 value each). All three glazes are retired and no longer made. Donated by East Fork Pottery (eastfork.com).',
     },
     {

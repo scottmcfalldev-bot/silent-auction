@@ -3,7 +3,7 @@
 ## 2026-11-30 · LSH auction 2026: paintings, East Fork, tent, Go Local
 - **Done:** Replaced the single Mo Talbert painting listing (no bids on it) with four $5 lots from Mindy's Drive photos (lot 3 is a set of three mushroom paintings). Added East Fork Pottery bowl + two mugs ($50, placeholder image) and the Big Agnes tent from the FTO shed ($5, GPS stripped from the photo). Added a "Buy now, no bidding" section for the 2027 Go Local card ($25, Mindy's PayPal donate link, buyers told to enter $25 per card); it hides itself when the auction closes. `Code.gs` re-synced to 35 items. Pushed (`4fcf70e`) and backend redeployed as Version 5 on the same web app URL; existing bids intact.
 - **Done (later):** Go Local box now embeds Finance's PayPal hosted button (`FN3YTV4KNG8JJ`, $25 preset, quantity picker, PayPal/Venmo/card). Falls back to the donate link + "enter $25" note if PayPal's script can't load. Checked locally and pushed.
-- **Waiting on:** Mindy: Alissa Talbert's bracelet photos (expected tonight 11/30); East Fork photo (sheet names "East Fork Pottery.jpg" but no file is linked).
+- **Waiting on:** Mindy: Alissa Talbert's bracelet photos (expected tonight 11/30). East Fork photo now added (Scott dropped it into `Images/`).
 - **Next:** Add Alissa's bracelet photos and the East Fork photo when Mindy sends them. When the preset-price Go Local link arrives, swap `paypalUrl` and clear `paypalNote` in `config.js`.
 
 ## 2026-11-26 · LSH auction 2026: Mindy's answers
