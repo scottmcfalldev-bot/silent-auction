@@ -47,9 +47,11 @@ const BUY_NOW = [
         description: 'Get discounts and special offers at over 730 local Asheville businesses. Buy your 2027 card here and 100% of your purchase goes to Lucy S. Herring Elementary. Your physical card(s) will be mailed to the address on your PayPal payment by Saturday, Dec 19, whether or not you bid in the auction.',
         link: 'https://golocalasheville.com/directory',
         linkText: 'See the business directory',
+        // PayPal hosted button ($25 preset). Renders PayPal/Venmo/card buttons.
+        paypalClientId: 'BAA3hYRr9xh4EWFX_ZgsPDdA4jc6Aj08uLhuGaLLu0_HXaNyjRKWoZGNzUEgL3UHRusyn91J3BnSed4Ybo',
+        paypalButtonId: 'FN3YTV4KNG8JJ',
+        // Fallback if the PayPal button can't load: donate link + note.
         paypalUrl: 'https://www.paypal.com/donate/?hosted_button_id=RGF4X3CA8PGME',
-        // Shown under the button while PayPal asks buyers to type the amount.
-        // Clear it once the link has the price preset.
         paypalNote: 'Enter $25 per card as the amount (2 cards = $50).',
     },
 ];

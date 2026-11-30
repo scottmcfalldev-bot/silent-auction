@@ -391,7 +391,7 @@
             display: grid;
             grid-template-columns: 200px 1fr;
             gap: 18px;
-            align-items: center;
+            align-items: start;
             background: var(--surface);
             border: 1px solid var(--line);
             border-left: 5px solid var(--amber);
@@ -412,6 +412,7 @@
             text-decoration: none;
         }
         .buy-btn:hover { background: var(--green-dark); }
+        .buy-paypal { max-width: 340px; }
         .buy-note { display: block; margin-top: 8px; font-size: 0.82rem; color: var(--slate); }
         @media (max-width: 560px) { .buy-card { grid-template-columns: 1fr; } .buy-card img { max-width: 220px; } }
 
@@ -816,17 +817,55 @@
             const el = $('buyNow');
             el.hidden = !list.length || !isOpen();
             if (el.hidden) return;
-            el.innerHTML = '<h2>Buy now, no bidding</h2>' + list.map(item => `
+            el.innerHTML = '<h2>Buy now, no bidding</h2>' + list.map((item, index) => `
                 <div class="buy-card">
                     <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}">
                     <div>
                         <h3>${escapeHtml(item.name)}</h3>
                         <div class="buy-price">$${item.price} each</div>
                         <p>${escapeHtml(item.description)}${item.link ? ` <a href="${escapeHtml(item.link)}" target="_blank" rel="noopener">${escapeHtml(item.linkText || 'Learn more')}</a>` : ''}</p>
-                        <a class="buy-btn" href="${escapeHtml(item.paypalUrl)}" target="_blank" rel="noopener">Buy with PayPal</a>
-                        ${item.paypalNote ? `<span class="buy-note">${escapeHtml(item.paypalNote)}</span>` : ''}
+                        <div class="buy-pay" id="buy-pay-${index}">${buyFallback(item)}</div>
                     </div>
                 </div>`).join('');
+            list.forEach((item, index) => mountPayPalButton(item, index));
+        }
+
+        function buyFallback(item) {
+            return `<a class="buy-btn" href="${escapeHtml(item.paypalUrl)}" target="_blank" rel="noopener">Buy with PayPal</a>` +
+                (item.paypalNote ? `<span class="buy-note">${escapeHtml(item.paypalNote)}</span>` : '');
+        }
+
+        // Loads PayPal's SDK once and swaps the fallback link for the hosted
+        // button (price preset). If anything fails, the fallback link stays.
+        const paypalSdk = {};
+        function loadPayPalSdk(clientId) {
+            if (!paypalSdk[clientId]) {
+                paypalSdk[clientId] = new Promise((resolve, reject) => {
+                    const script = document.createElement('script');
+                    script.src = `https://www.paypal.com/sdk/js?client-id=${encodeURIComponent(clientId)}&components=hosted-buttons&enable-funding=venmo&currency=USD`;
+                    script.onload = () => window.paypal && window.paypal.HostedButtons ? resolve(window.paypal) : reject(new Error('PayPal SDK missing'));
+                    script.onerror = () => reject(new Error('PayPal SDK failed to load'));
+                    document.head.appendChild(script);
+                });
+            }
+            return paypalSdk[clientId];
+        }
+
+        function mountPayPalButton(item, index) {
+            if (!item.paypalClientId || !item.paypalButtonId) return;
+            const box = $('buy-pay-' + index);
+            const target = document.createElement('div');
+            target.className = 'buy-paypal';
+            target.id = 'paypal-container-' + index;
+            target.hidden = true;
+            box.appendChild(target);
+            loadPayPalSdk(item.paypalClientId)
+                .then(paypal => paypal.HostedButtons({ hostedButtonId: item.paypalButtonId }).render('#' + target.id))
+                .then(() => {
+                    target.hidden = false;
+                    box.querySelectorAll('.buy-btn, .buy-note').forEach(el => el.remove());
+                })
+                .catch(err => { console.warn('PayPal button unavailable, using link instead.', err); target.remove(); });
         }
 
         // ---------- Cards ----------
