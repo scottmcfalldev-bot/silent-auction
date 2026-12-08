@@ -1,5 +1,10 @@
 # Log
 
+## 2026-12-08 · LSH auction 2026: lower five starting bids
+- **Done:** Per Mindy, lowered starting bids in `config.js` and re-synced `Code.gs`: TTRPG $40→$15, tutoring $40→$20, bike trailer $10→$5, small engine service $100→$25, Desert Lounge Lizard $20→$5. The existing TTRPG bid stays; with 4 spots, the other 3 now open at $15.
+- **Waiting on:** Scott: OK to commit and push, then re-paste `Code.gs` and redeploy (backend still enforces the old minimums until then).
+- **Next:** After redeploy, check one of the five items on the live page shows the new starting bid. Auction closes Thu 12/10 11:59:59 PM ET.
+
 ## 2026-11-30 · LSH auction 2026: paintings, East Fork, tent, Go Local
 - **Done:** Replaced the single Mo Talbert painting listing (no bids on it) with four $5 lots from Mindy's Drive photos (lot 3 is a set of three mushroom paintings). Added East Fork Pottery bowl + two mugs ($50, placeholder image) and the Big Agnes tent from the FTO shed ($5, GPS stripped from the photo). Added a "Buy now, no bidding" section for the 2027 Go Local card ($25, Mindy's PayPal donate link, buyers told to enter $25 per card); it hides itself when the auction closes. `Code.gs` re-synced to 35 items. Pushed (`4fcf70e`) and backend redeployed as Version 5 on the same web app URL; existing bids intact.
 - **Done (later):** Go Local box now embeds Finance's PayPal hosted button (`FN3YTV4KNG8JJ`, $25 preset, quantity picker, PayPal/Venmo/card). Falls back to the donate link + "enter $25" note if PayPal's script can't load. Checked locally and pushed.

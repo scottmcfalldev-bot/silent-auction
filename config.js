@@ -84,7 +84,7 @@ const ITEMS = [
     {
         name: 'Tabletop Role-Playing Game Session',
         category: 'Kids & Family',
-        startingBid: 40,
+        startingBid: 15,
         quantity: 4,
         image: 'img/mausritter.jpg',
         description: 'An intro to tabletop role-playing games plus a one-shot adventure for 2 to 8 players, ages 10+ (plan on 3+ hours). Every player takes home a spiral-bound Mausritter rulebook, character sheets, item cards and a dice set: everything you need to run your own adventures. Donated by Ryan Nuckolls. Winners are connected with Ryan to schedule.',
@@ -106,7 +106,7 @@ const ITEMS = [
     {
         name: 'Two Hours of Private Tutoring',
         category: 'Kids & Family',
-        startingBid: 40,
+        startingBid: 20,
         image: 'img/tutoring.jpg',
         description: 'Two hours of private tutoring. All ages, most subjects. Donated by Blue Ridge Tutoring (blueridgetutoring.com). The winner is connected with Lea to schedule.',
     },
@@ -129,7 +129,7 @@ const ITEMS = [
     {
         name: 'InStep Two-Seat Bike Trailer',
         category: 'Kids & Family',
-        startingBid: 10,
+        startingBid: 5,
         image: 'img/bike-trailer-1.jpg',
         description: 'Orange InStep two-seat bike trailer, used and in good condition. Donated by Leigh Horsley, who can deliver it or arrange pickup with the winner.',
     },
@@ -164,7 +164,7 @@ const ITEMS = [
     {
         name: 'Small Engine Service Call',
         category: 'Services',
-        startingBid: 100,
+        startingBid: 25,
         quantity: 2,
         image: 'img/small-engine.jpg',
         description: 'A one-time service call on your small engine appliance (generator, lawn mower, power washer and the like): oil change, fuel flush, carburetor cleaning and a test run. Donated by Ben Gerhardt.',
@@ -249,7 +249,7 @@ const ITEMS = [
     {
         name: 'Desert Lounge Lizard: Original Watercolor & Ink',
         category: 'Art & Handmade',
-        startingBid: 20,
+        startingBid: 5,
         image: 'img/lounge-lizard-1.jpg',
         description: 'Original watercolor and ink artwork by Josh Finley and Tery Maxwell. Donated by Amanda Wilde.',
     },
