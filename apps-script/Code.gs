@@ -573,6 +573,8 @@ function sendWinnerEmail(email, fullName, items) {
   MailApp.sendEmail({
     to: email,
     subject: 'Congratulations! You won at the ' + CONFIG.ORG_NAME + ' Silent Auction',
+    name: CONFIG.ORG_NAME,
+    replyTo: CONFIG.CONTACT_EMAIL,
     body: textBody,
     htmlBody: htmlBody
   });

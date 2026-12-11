@@ -1,5 +1,10 @@
 # Log
 
+## 2026-12-11 · LSH auction 2026: winner emails check
+- **Done:** Checked after close. No winner emails went out: the Sheet's Activity Log has no "Winner Email Sent" rows (last entry is a bid at 11:16 PM 12/10), no Winners tab, and Apps Script shows 0 triggers and 0 executions. The auto-send trigger was never set up.
+- **Done (later):** Added `name` (org name) and `replyTo` (herringparentteam@gmail.com) to the winner email in `Code.gs`, saved the same two lines in the Apps Script editor, and ran `sendWinnerNotifications` at 10:16 AM 12/11. All 28 winners emailed (28 "Winner Email Sent" rows, no new errors); summary went to Scott and herringparentteam. Emails still send from scottmcfalldev@gmail.com. Drafted a note for Mindy.
+- **Next:** Scott sends Mindy the note. Commit and push the `Code.gs` change. Payments and pickups wrap by Fri 12/18.
+
 ## 2026-12-08 · LSH auction 2026: lower five starting bids
 - **Done:** Per Mindy, lowered starting bids in `config.js` and re-synced `Code.gs`: TTRPG $40→$15, tutoring $40→$20, bike trailer $10→$5, small engine service $100→$25, Desert Lounge Lizard $20→$5. The existing TTRPG bid stays; with 4 spots, the other 3 now open at $15.
 - **Done (later):** Pushed (`8c8e615`). Patched the five lines in the Apps Script editor (verified identical to the committed `Code.gs`) and redeployed as Version 6 on the same web app URL; backend reports open, live page shows the new bids. Note for Mindy drafted.
