@@ -19,7 +19,9 @@ const CONFIG = {
   ADMIN_EMAIL: 'scottmcfalldev@gmail.com',     // gets high-bid alerts + the winner summary
   ORG_NAME: 'Lucy S. Herring Parent Team',     // used in emails
   CONTACT_NAME: 'Mindy Smith',                 // who winners hear from about payment/pickup
-  CONTACT_EMAIL: 'herringparentteam@gmail.com',   // also gets the winner summary
+  CONTACT_EMAIL: 'fundraising@lshfamilies.org',   // winner email reply-to; also gets the winner summary
+  SUBJECT_PREFIX: '🚨 UPDATED: ', // put before the winner email subject on a resend ('' for none)
+  UPDATE_NOTE: 'This is an updated copy of our earlier email. Please send any replies or questions to fundraising@lshfamilies.org.', // shown at the top of a resent winner email ('' for none)
   // PayPal link winners use to pay. Leave '' and the winner email just says
   // Mindy will be in touch about payment.
   PAYPAL_URL: 'https://www.paypal.com/donate/?hosted_button_id=PQMZK3L82BQH2',
@@ -542,6 +544,7 @@ function sendWinnerEmail(email, fullName, items) {
   }).join('');
 
   const htmlBody = emailShell('Congratulations!', 'You won at the silent auction',
+    (CONFIG.UPDATE_NOTE ? '<div style="background: #fdecea; padding: 14px 18px; border-radius: 10px; border-left: 4px solid #c0392b; margin: 0 0 20px;"><p style="margin: 0; font-size: 16px;">' + escapeHtml(CONFIG.UPDATE_NOTE) + '</p></div>' : '') +
     '<p style="font-size: 16px;">Dear ' + escapeHtml(fullName) + ',</p>' +
     '<p style="font-size: 16px;">Great news — you won ' + (plural ? items.length + ' items' : 'an item') + ' at the ' + escapeHtml(CONFIG.ORG_NAME) + ' Silent Auction!</p>' +
     itemsHtml +
@@ -565,6 +568,7 @@ function sendWinnerEmail(email, fullName, items) {
   }).join('\n---\n');
 
   const textBody =
+    (CONFIG.UPDATE_NOTE ? CONFIG.UPDATE_NOTE + '\n\n' : '') +
     'Congratulations, ' + fullName + '!\n\n' +
     'You won ' + (plural ? items.length + ' items' : 'an item') + ' at the ' + CONFIG.ORG_NAME + ' Silent Auction.\n\n' +
     itemsText + '\n\nTOTAL AMOUNT DUE: $' + total + '\n\n' + nextSteps + '\n\n' +
@@ -572,7 +576,7 @@ function sendWinnerEmail(email, fullName, items) {
 
   MailApp.sendEmail({
     to: email,
-    subject: 'Congratulations! You won at the ' + CONFIG.ORG_NAME + ' Silent Auction',
+    subject: CONFIG.SUBJECT_PREFIX + 'Congratulations! You won at the ' + CONFIG.ORG_NAME + ' Silent Auction',
     name: CONFIG.ORG_NAME,
     replyTo: CONFIG.CONTACT_EMAIL,
     body: textBody,

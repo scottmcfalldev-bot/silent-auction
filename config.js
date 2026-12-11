@@ -31,7 +31,7 @@ const AUCTION = {
 
     orgName: 'Lucy S. Herring Parent Team',
     contactName: 'Mindy Smith',
-    contactEmail: 'herringparentteam@gmail.com',
+    contactEmail: 'fundraising@lshfamilies.org',
 
     // Nobody can bid more than this much above the current bid at once.
     maxRaise: 100,
