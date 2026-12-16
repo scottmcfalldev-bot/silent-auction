@@ -1,5 +1,8 @@
 # Log
 
+## 2026-12-16 · Brought main up to the 2026 branch
+- **Done:** Fast-forwarded `main` on GitHub to `2026`. The live page still serves from `2026`, so nothing on the site changed.
+
 ## 2026-12-11 · LSH auction 2026: winner emails check
 - **Done:** Checked after close. No winner emails went out: the Sheet's Activity Log has no "Winner Email Sent" rows (last entry is a bid at 11:16 PM 12/10), no Winners tab, and Apps Script shows 0 triggers and 0 executions. The auto-send trigger was never set up.
 - **Done (later):** Added `name` (org name) and `replyTo` (herringparentteam@gmail.com) to the winner email in `Code.gs`, saved the same two lines in the Apps Script editor, and ran `sendWinnerNotifications` at 10:16 AM 12/11. All 28 winners emailed (28 "Winner Email Sent" rows, no new errors); summary went to Scott and herringparentteam. Emails still send from scottmcfalldev@gmail.com. Drafted a note for Mindy.
